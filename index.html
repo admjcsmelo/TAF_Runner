@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Registro pessoal de corridas para preparação física.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>TAF Runner</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">TREINAMENTO PESSOAL</p>
+        <h1>TAF Runner</h1>
+      </div>
+      <span id="connection" class="pill">Verificando…</span>
+    </header>
+
+    <section class="panel hero">
+      <p class="eyebrow">DISTÂNCIA</p>
+      <div class="distance"><span id="distance">0,00</span><small>km</small></div>
+      <div class="metrics">
+        <div><span>Tempo</span><strong id="elapsed">00:00:00</strong></div>
+        <div><span>Ritmo médio</span><strong id="pace">--:-- /km</strong></div>
+        <div><span>Velocidade</span><strong id="speed">0,0 km/h</strong></div>
+      </div>
+      <div class="actions">
+        <button id="start" class="primary">Iniciar corrida</button>
+        <button id="pause" disabled>Pausar</button>
+        <button id="finish" class="danger" disabled>Finalizar</button>
+      </div>
+      <p id="status" class="status" aria-live="polite">Pronto para registrar. Permita o acesso à localização quando solicitado.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>GPS e parciais</h2><span id="gpsAccuracy" class="muted">Precisão: --</span></div>
+      <div class="metrics secondary">
+        <div><span>Altitude</span><strong id="altitude">--</strong></div>
+        <div><span>Última parcial</span><strong id="split">--</strong></div>
+        <div><span>Pontos GPS</span><strong id="points">0</strong></div>
+      </div>
+      <p class="muted small">O registro GPS funciona enquanto esta tela permanece ativa. Alguns celulares podem suspender páginas em segundo plano ou com a tela bloqueada.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Histórico</h2><button id="exportAll" class="quiet">Exportar tudo</button></div>
+      <div id="history" class="history"><p class="muted">Nenhuma corrida salva ainda.</p></div>
+    </section>
+
+    <footer>Seus dados ficam neste aparelho. Exporte os relatórios para fazer backup e compartilhar.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
